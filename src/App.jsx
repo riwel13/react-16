@@ -26,10 +26,20 @@ function App() {
     }
   }
 
+  const countTotalFeedback = () => {
+     return good + neutral + bad 
+  }
+
+  const countPositiveFeedbackPercentage = () => {
+      return countTotalFeedback() > 0? Math.floor((good / countTotalFeedback())*100) : 0
+  }
+
   return (
     <>
       <Feedbacks mood={choices} onMood={handleMood} />
-      { good || neutral || bad ? <Statistics good={good} neutral={neutral} bad={bad} /> : <h1>Ще немає відгуків</h1>}
+      { good || neutral || bad ? 
+      <Statistics good={good} neutral={neutral} bad={bad} total={countTotalFeedback} positivePercentage={countPositiveFeedbackPercentage} /> : 
+      <h1>Ще немає відгуків</h1>}
       
 
     </>
